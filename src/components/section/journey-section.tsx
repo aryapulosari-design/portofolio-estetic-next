@@ -1,5 +1,14 @@
 import { DATA } from "@/data/resume";
+import Image from "next/image";
 import Link from "next/link";
+
+function JourneyMark({ logoUrl, monogram }: { logoUrl: string; monogram: string }) {
+  return (
+    <span className="journey-mark" aria-hidden="true">
+      {logoUrl ? <Image src={logoUrl} alt="" width={38} height={38} unoptimized /> : monogram}
+    </span>
+  );
+}
 
 export default function JourneySection() {
   return (
@@ -18,7 +27,7 @@ export default function JourneySection() {
                 <div className="journey-entry">
                   <div className="journey-entry-top">
                     <div className="journey-identity">
-                      <span className="journey-mark" aria-hidden="true">{item.monogram}</span>
+                      <JourneyMark logoUrl={item.logoUrl} monogram={item.monogram} />
                       {item.href ? <Link href={item.href} target="_blank" rel="noopener noreferrer">{item.school}</Link> : <strong>{item.school}</strong>}
                     </div>
                     <span className="journey-date">{item.start} – {item.end}</span>
@@ -38,7 +47,7 @@ export default function JourneySection() {
                 <div className="journey-entry">
                   <div className="journey-entry-top">
                     <div className="journey-identity">
-                      <span className="journey-mark" aria-hidden="true">{item.monogram}</span>
+                      <JourneyMark logoUrl={item.logoUrl} monogram={item.monogram} />
                       <strong>{item.company}</strong>
                     </div>
                     <span className="journey-date">{item.start} – {item.end}</span>

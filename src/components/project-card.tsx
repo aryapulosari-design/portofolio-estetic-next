@@ -50,17 +50,20 @@ export function ProjectCard({
   title, href, description, dates, tags, image, imageAlt = "", imageCaption, video, links, featured = false, caseStudy,
 }: Props) {
   const projectHref = caseStudy ? `/projects/${caseStudy.slug}` : href;
+  const hasMedia = Boolean(video || image);
 
   return (
     <article className={cn(
       "group min-w-0 overflow-hidden border border-border bg-card/55",
       featured
         ? "flex h-full flex-col rounded-[1.35rem]"
-        : "grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-3 rounded-2xl p-3 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4 sm:p-4",
+        : "grid items-start gap-3 rounded-2xl p-3 sm:gap-4 sm:p-4",
+      !featured && hasMedia && "grid-cols-[5rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)]",
       projectHref && "hover:border-primary/60 focus-within:border-primary motion-safe:transition-colors"
     )}>
       <figure className={cn(
         "relative overflow-hidden bg-muted",
+        !hasMedia && "hidden",
         featured ? "aspect-[2/1] border-b border-border sm:aspect-auto sm:h-48 lg:h-56" : "aspect-[4/3] rounded-lg"
       )}>
         {video ? (

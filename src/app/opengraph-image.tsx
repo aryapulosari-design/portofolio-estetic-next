@@ -1,8 +1,8 @@
  
 import { ImageResponse } from "next/og";
 import { DATA } from "@/data/resume";
-
-export const runtime = "edge";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 export const alt = DATA.name;
 export const size = {
@@ -13,15 +13,8 @@ export const contentType = "image/png";
 
 const getFontData = async () => {
     try {
-        const [cabinetGrotesk, clashDisplay] = await Promise.all([
-            fetch(
-                new URL("../../public/fonts/CabinetGrotesk-Medium.ttf", import.meta.url)
-            ).then((res) => res.arrayBuffer()),
-            fetch(
-                new URL("../../public/fonts/ClashDisplay-Semibold.ttf", import.meta.url)
-            ).then((res) => res.arrayBuffer()),
-        ]);
-        return { cabinetGrotesk, clashDisplay };
+        const clashDisplay = await readFile(join(process.cwd(), "public/fonts/ClashDisplay-Semibold.ttf"));
+        return [{ name: "Clash Display", data: clashDisplay, weight: 600, style: "normal" }] as const;
     } catch (error) {
         console.error("Failed to load fonts:", error);
         return null;
@@ -63,7 +56,6 @@ const styles = {
         left: "40px",
         display: "flex",
         alignItems: "center",
-        zIndex: "2",
     },
     mainContainer: {
         display: "flex",
@@ -73,7 +65,6 @@ const styles = {
         height: "100%",
         width: "100%",
         position: "relative",
-        zIndex: "1",
     },
     image: {
         width: "140px",
@@ -107,21 +98,21 @@ const styles = {
 
 export default async function Image() {
     try {
-        const fontData = await getFontData();
-        const imageUrl = DATA.avatarUrl
-            ? new URL(DATA.avatarUrl, DATA.url).toString()
-            : undefined;
+        const [fonts, portrait] = await Promise.all([
+            getFontData(),
+            readFile(join(process.cwd(), "public/arya-cutout.png")),
+        ]);
+        const imageUrl = `data:image/png;base64,${portrait.toString("base64")}`;
 
         return new ImageResponse(
             (
                 <div style={styles.outerWrapper}>
                     <div style={styles.middleWrapper}>
                         <div style={styles.wrapper}>
-                            {imageUrl && (
-                                <div style={styles.imageSection}>
-                                    <img src={imageUrl} alt={DATA.name} style={styles.image} />
-                                </div>
-                            )}
+                            <div style={styles.imageSection}>
+                                {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders this element to PNG. */}
+                                <img src={imageUrl} alt={DATA.name} style={styles.image} />
+                            </div>
                             <div style={styles.mainContainer}>
                                 <div style={styles.title}>{DATA.name}</div>
                                 {DATA.description && (
@@ -134,28 +125,7 @@ export default async function Image() {
             ),
             {
                 ...size,
-                fonts: fontData
-                    ? [
-                        {
-                            name: "Cabinet Grotesk",
-                            data: fontData.cabinetGrotesk,
-                            weight: 400,
-                            style: "normal",
-                        },
-                        {
-                            name: "Cabinet Grotesk",
-                            data: fontData.cabinetGrotesk,
-                            weight: 700,
-                            style: "normal",
-                        },
-                        {
-                            name: "Clash Display",
-                            data: fontData.clashDisplay,
-                            weight: 600,
-                            style: "normal",
-                        },
-                    ]
-                    : undefined,
+                fonts: fonts ? [...fonts] : undefined,
             }
         );
     } catch (error) {

@@ -22,6 +22,7 @@ type Project = {
     workflow: readonly { title: string; description: string }[];
     demo: string;
     demoGuide: string;
+    demoVideo: string;
   };
 };
 
@@ -34,17 +35,19 @@ type Hackathon = {
   links?: { icon: ReactNode; title: string; href: string }[];
 };
 
+const vercelDomain = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL;
+
 export const DATA = {
   name: "Arya Kharisudin Irfani",
   initials: "AKI",
-  // shortcut: localhost is only for preview, set NEXT_PUBLIC_SITE_URL before deployment.
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  headline: "I build web tools for security and operations.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || (vercelDomain ? `https://${vercelDomain}` : "http://localhost:3000"),
+  headline: "Blue Team experience. Web tools for incident response.",
   description:
     "Informatics Engineering student at UIN Malang with Blue Team internship experience at PTIPD and product development work through Velkira.",
   summary:
     "I lead Ethernet-0, a campus cybersecurity community. My other projects include MikroTik network labs, a route finder built with Flask, and model comparisons in Scikit-learn.",
   avatarUrl: "/arya-cutout.png",
+  cvUrl: "/cv/arya-kharisudin-irfani.pdf",
   skills: ["Blue Team", "Cybersecurity", "Linux", "Python", "Data Science", "MikroTik", "Networking", "Log Analysis", "Flask", "SQL", "PHP"],
   certificates: [
     { title: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", issued: "Mar 2026", href: "/certificates/cisco-introduction-to-cybersecurity.png" },
@@ -149,14 +152,15 @@ export const DATA = {
         slug: "uin-csirt-ticketing",
         role: "Project Manager & Backend · Team project",
         problem: "The campus needed a shared record for incident reports, evidence, and follow-up. Reporters needed to see where their report stood while the IT team needed a way to prioritize and assign work.",
-        approach: "I led the project and worked on the backend. The team designed views for reporters, IT staff, and admins around a shared ticket history. We built a demo mode with in-memory sample records so each role could be demonstrated locally without a configured backend.",
+        approach: "I led the 10-week academic project and worked on the backend with the team. We built a shared ticket history for reporters, IT staff, and admins. The demo uses an in-memory data store so the three roles can be tested without a configured database.",
         workflow: [
           { title: "Submit a report", description: "A reporter opens a ticket, attaches evidence, and can add follow-up information." },
           { title: "Triage and assign", description: "IT staff review the ticket, set its urgency, assign an owner, and record actions." },
           { title: "Track the outcome", description: "Reporters see progress while the team can review the status history." },
         ],
-        demo: "The local demo uses sample incidents and stores changes in server memory. It illustrates the reporting and triage workflow.",
+        demo: "Follow a sample incident from submission to IT triage and back to the reporter's updated ticket.",
         demoGuide: "https://github.com/aryapulosari-design/Sistem-Informasi-Tiket-Cyber-Sec#cara-menjalankan",
+        demoVideo: "/projects/uin-csirt-walkthrough.mp4",
       },
     },
     {
@@ -179,8 +183,9 @@ export const DATA = {
           { title: "Assign an owner", description: "Give the ticket to a team member so the next action has a clear owner." },
           { title: "Follow up", description: "Use the ticket history to review what has happened and record the next step." },
         ],
-        demo: "The demo uses fictional data and resets in a new session. It is designed to demonstrate the interface and ticket workflow.",
+        demo: "Follow a fictional delivery ticket from the shared queue to ownership, an internal note, and resolution.",
         demoGuide: "https://github.com/aryapulosari-design/Luna_Velkira/blob/main/doct/06-demo.md",
+        demoVideo: "/projects/luma-support-walkthrough.mp4",
       },
     },
     {
@@ -199,6 +204,13 @@ export const DATA = {
         "A Malang Raya route-finding application using Python, Flask, Dijkstra's algorithm, and SQL-backed data.",
       technologies: ["Python", "Flask", "Dijkstra", "SQL"],
       image: "/projects/route-finder.svg",
+    },
+    {
+      title: "CTF-ETH",
+      category: "Security & Networking",
+      description: "A classroom Capture the Flag platform. I worked on the submission interface and leaderboard display for participants.",
+      technologies: ["Laravel", "PHP", "MySQL", "Docker"],
+      href: "https://github.com/aryapulosari-design/CTF-ETH",
     },
     {
       title: "MikroTik Networking Laboratory",

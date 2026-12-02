@@ -82,6 +82,15 @@ export default async function CaseStudy({ params }: Props) {
         <section className="rounded-2xl border border-border bg-card p-5 sm:p-7">
           <h2 className="mb-3 text-2xl">Explore the demo</h2>
           <p className="max-w-2xl leading-relaxed text-muted-foreground">{caseStudy.demo}</p>
+          <video
+            src={caseStudy.demoVideo}
+            poster={project.image}
+            aria-label={`${project.title} walkthrough with sample data`}
+            controls
+            playsInline
+            preload="none"
+            className="mt-5 aspect-video w-full rounded-xl border border-border bg-background object-contain"
+          />
           <div className="intro-actions mt-5">
             <a className="intro-action-primary" href={caseStudy.demoGuide}>Local demo guide</a>
             {project.href && <a className="intro-action-secondary" href={project.href}>View source</a>}

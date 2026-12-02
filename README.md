@@ -33,6 +33,7 @@ Untuk melihat build produksi, jalankan `pnpm start`.
 | Komponen tampilan | [`src/components/`](./src/components/) |
 | Warna dan gaya | [`src/app/globals.css`](./src/app/globals.css) |
 | Logo pengalaman dan pendidikan | [`public/logos/`](./public/logos/) |
+| CV unduhan dan video demo | [`public/cv/`](./public/cv/) dan [`public/projects/`](./public/projects/) |
 | Berkas sertifikat publik | [`public/certificates/`](./public/certificates/) |
 | PRD dan referensi desain | [`docs/`](./docs/) |
 
@@ -45,8 +46,8 @@ Untuk menambah sertifikat, simpan berkas di `public/certificates/`, lalu tambahk
 1. Commit dan push perubahan ke branch `main` di GitHub.
 2. Di dashboard Vercel, pilih **Add New → Project**, lalu impor `portofolio-estetic-next`.
 3. Gunakan preset **Next.js** dan direktori root repositori. Biarkan pengaturan build bawaan. Vercel mendeteksi pnpm dari `pnpm-lock.yaml`. Pilih **Deploy**. [Panduan deploy dari Git](https://vercel.com/docs/git)
-4. Buka **Settings → Environment Variables**. Tambahkan `NEXT_PUBLIC_SITE_URL` untuk **Production** dengan URL yang ditampilkan di **Domains**, misalnya `https://nama-proyek.vercel.app`. Lakukan **Redeploy** agar metadata dan gambar Open Graph memakai URL itu. [Panduan environment variables](https://vercel.com/docs/environment-variables)
-5. Buka URL produksi dan cek bagian **Experience**. Push berikutnya ke branch produksi akan memicu deploy otomatis.
+4. Buka URL produksi dan cek unduhan CV, video studi kasus, dan gambar pratinjau tautan. Metadata memakai domain produksi Vercel secara otomatis. Jika ingin memakai domain tertentu, atur `NEXT_PUBLIC_SITE_URL` untuk **Production** di **Settings → Environment Variables**, lalu lakukan **Redeploy**. [Panduan environment variables](https://vercel.com/docs/environment-variables/framework-environment-variables)
+5. Push berikutnya ke branch produksi akan memicu deploy otomatis jika repositori terhubung ke Vercel.
 
 ## Kredit
 

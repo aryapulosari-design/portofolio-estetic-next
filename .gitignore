@@ -41,4 +41,6 @@ next-env.d.ts
 
 # Local source files and design references; public assets live in public/.
 /local-assets/
+/logo/
+/Arya Kharisudin Irfani cv.pdf
 /velkira-10-skills/

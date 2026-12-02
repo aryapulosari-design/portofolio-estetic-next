@@ -78,7 +78,7 @@ export default function RootLayout({
         )}
       >
         <ThemeProvider attribute="class" forcedTheme="dark">
-          <Navbar />
+          <Navbar cvUrl={DATA.cvUrl} />
           <div id="main-content" tabIndex={-1} className="relative z-10 mx-auto w-full max-w-5xl px-5 py-10 pb-24 sm:px-8 sm:py-16 lg:px-10">
             {children}
           </div>

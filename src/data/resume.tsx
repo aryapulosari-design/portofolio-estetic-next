@@ -78,7 +78,7 @@ export const DATA = {
       logoUrl: "/logos/velkira.webp",
       start: "2026",
       end: "Present",
-      description: "Agency focused on building web and mobile applications with AI integration.",
+      description: "I started Velkira to build web and mobile applications, including projects with AI integration. I helped develop Luma Support to give online stores one place to manage customer tickets and track follow-up.",
     },
     {
       company: "Ethernet-0 Community",
@@ -87,7 +87,7 @@ export const DATA = {
       logoUrl: "/logos/ethernet-0.webp",
       start: "Oct 2026",
       end: "Present",
-      description: "Lead a cybersecurity community at UIN Malang. Presented an IT incubation introduction and helped create CTF learning materials.",
+      description: "I lead a cybersecurity community at UIN Malang. I introduced Ethernet-0 at IT Incubation and helped create Capture the Flag materials so students could learn by doing.",
     },
     {
       company: "PTIPD UIN Maulana Malik Ibrahim Malang",
@@ -96,7 +96,7 @@ export const DATA = {
       logoUrl: "/logos/ptipd.webp",
       start: "Aug 2026",
       end: "Sep 2026",
-      description: "Completed a two-month cybersecurity internship with the Blue Team at PTIPD UIN Malang.",
+      description: "I spent two months with the Blue Team at PTIPD, the university’s IT center. It gave me a closer look at how cybersecurity fits into day-to-day campus IT operations.",
     },
     {
       company: 'HMPS Teknik Informatika "Encoder" UIN Malang',
@@ -106,7 +106,7 @@ export const DATA = {
       start: "Jun 2025",
       end: "Present",
       description:
-        "Help plan and run student association programs, including leading a charity event committee.",
+        "I help plan and run student programs with other Encoder members. I also chaired the committee for a community service event.",
     },
     {
       company: "OSIS, MA Hasanuddin Pare",
@@ -115,7 +115,7 @@ export const DATA = {
       logoUrl: "",
       start: "2022",
       end: "2023",
-      description: "Led the student council, coordinated its programs, and worked with teachers and student representatives.",
+      description: "As student council chair, I led meetings, coordinated school programs, and worked with teachers and student representatives throughout the year.",
     },
   ],
   education: [
@@ -124,6 +124,7 @@ export const DATA = {
       href: "https://uin-malang.ac.id/",
       monogram: "UIN",
       degree: "Informatics Engineering",
+      description: "My coursework spans networking labs, Python and Flask projects, and a team project on campus incident reporting.",
       logoUrl: "/logos/uin-malang.webp",
       start: "2024",
       end: "Present",
@@ -133,6 +134,7 @@ export const DATA = {
       href: undefined,
       monogram: "MA",
       degree: "High school",
+      description: "I balanced schoolwork with student council responsibilities, including a term as chair.",
       logoUrl: "/logos/ma-hasanuddin-pare.webp",
       start: "2021",
       end: "2024",

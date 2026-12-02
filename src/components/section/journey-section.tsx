@@ -16,6 +16,9 @@ export default function JourneySection() {
       <div className="journey-intro">
         <p className="intro-eyebrow">Experience</p>
         <h2 id="journey-heading">Cybersecurity, product building, and community.</h2>
+        <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground">
+          At UIN Malang, I’ve worked on tools for campus security and helped students get started in cybersecurity. Through Velkira, I’ve applied that same practical approach to customer support.
+        </p>
       </div>
       <div className="journey-columns">
         <div id="education" className="journey-column">
@@ -33,6 +36,7 @@ export default function JourneySection() {
                     <span className="journey-date">{item.start} – {item.end}</span>
                   </div>
                   <p className="journey-role">{item.degree}</p>
+                  <p className="journey-description">{item.description}</p>
                 </div>
               </li>
             ))}

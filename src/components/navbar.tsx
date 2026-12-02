@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -14,7 +14,7 @@ const links = [
   { id: "contact", href: "/#contact", label: "Contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ cvUrl }: { cvUrl: string }) {
   const pathname = usePathname();
   const [active, setActive] = useState("");
   const activeSection = pathname?.startsWith("/projects/") ? "projects" : active;
@@ -99,6 +99,10 @@ export default function Navbar() {
         <span className="mr-auto inline-flex h-9 items-center rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground lg:hidden">
           {links.find(({ id }) => id === activeSection)?.label ?? "Home"}
         </span>
+        <a href={cvUrl} download className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-primary/10 px-3 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <Download className="size-4" aria-hidden="true" />
+          Download CV
+        </a>
         <button ref={menuButton} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-controls="mobile-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)} className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:hidden">
           {menuOpen ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
         </button>
